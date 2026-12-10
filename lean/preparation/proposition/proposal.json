@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite dimension $n$, let $A,B,C,D\\in\\mathbb R^{n\\times n}$ be symmetric positive semidefinite matrices",
+      "id": "matrix-domain",
+      "lean_fragment": "  ∀ (n : ℕ) (A B C D : Matrix (Fin n) (Fin n) ℝ),\n    A.PosSemidef → B.PosSemidef → C.PosSemidef → D.PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sums $A+B$ and $C+D$ are positive definite.",
+      "id": "pair-sum-positivity",
+      "lean_fragment": "    (A + B).PosDef → (C + D).PosDef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\nP_1(w) &= w^{-1}A+B,\\\\\nP_2(w) &= (1-w)^{-1}C+D,\\\\\nP(w) &= \\bigl(P_1(w)^{-1}+P_2(w)^{-1}\\bigr)^{-1}.\n\\end{aligned}",
+      "id": "split-covariance",
+      "lean_fragment": "      let P (t : ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n        ((t⁻¹ • A + B)⁻¹ + ((1 - t)⁻¹ • C + D)⁻¹)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every integer $k\\ge 1$ and every $w\\in(0,1)$,",
+      "id": "order-and-weight",
+      "lean_fragment": "    ∀ k : ℕ, 1 ≤ k → ∀ w ∈ Set.Ioo (0 : ℝ) 1,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{d^{2k}}{dw^{2k}}\\ln\\det P(w)\\ge 0,\\qquad",
+      "id": "log-determinant",
+      "lean_fragment": "      0 ≤ iteratedDeriv (2 * k) (fun t => Real.log (P t).det) w ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{d^{2k}}{dw^{2k}}\\operatorname{tr} P(w)\\ge 0.",
+      "id": "trace",
+      "lean_fragment": "      0 ≤ iteratedDeriv (2 * k) (fun t => (P t).trace) w",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3c10504f3ddd9af256079162c38a048c79ce8f67",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition preserves both derivative inequalities in one statement over real matrices, with all four semidefinite inputs, the two positive definite pair sums, each positive even order, and the open weight interval.",
+      "credit": "Hao Li poses the general conjecture in arXiv:2606.27260v1 §2.2, equations (7a) and (7b), and proves the Kalman and ordinary covariance intersection cases in §3.1. TrureTuring supplies the later Lean proof of the interior formulation.",
+      "motivation": "The split covariance intersection filter selects a weight by minimizing an objective of the fused covariance. Li asks whether the log determinant and trace have nonnegative derivatives at every positive even order and every interior weight.",
+      "statement": "For every finite dimension $n$, let $A,B,C,D\\in\\mathbb R^{n\\times n}$ be symmetric positive semidefinite matrices such that $A+B$ and $C+D$ are positive definite. For each $w\\in(0,1)$, define the fused covariance by\n\n$$\n\\begin{aligned}\nP_1(w) &= w^{-1}A+B,\\\\\nP_2(w) &= (1-w)^{-1}C+D,\\\\\nP(w) &= \\bigl(P_1(w)^{-1}+P_2(w)^{-1}\\bigr)^{-1}.\n\\end{aligned}\n$$\n\nThe conjecture asserts that for every integer $k\\ge 1$ and every $w\\in(0,1)$,\n\n$$\n\\frac{d^{2k}}{dw^{2k}}\\ln\\det P(w)\\ge 0,\\qquad\n\\frac{d^{2k}}{dw^{2k}}\\operatorname{tr} P(w)\\ge 0.\n$$",
+      "title": "Li’s arbitrary even-order convexity conjecture for the split covariance intersection filter"
+    },
+    "zh": {
+      "contribution": "Lean 命题保留四个半正定实矩阵输入、两组矩阵之和正定的假设，并对每个正偶数阶和每个内部权重同时陈述两条导数不等式。",
+      "credit": "李颢在 arXiv:2606.27260v1 第 2.2 节的式 (7a) 和 (7b) 提出一般猜想，并在第 3.1 节证明卡尔曼滤波和普通协方差交集两个特例。TrureTuring 后续给出了内部权重情形的 Lean 证明。",
+      "motivation": "分裂协方差交集滤波通过最小化融合协方差矩阵的标量目标来选取权重。李颢问自然对数行列式和迹在权重开区间内的每个正偶数阶导数是否均非负。",
+      "statement": "任取有限维数 $n$，设 $A,B,C,D\\in\\mathbb R^{n\\times n}$ 均为对称半正定矩阵，且 $A+B$ 和 $C+D$ 正定。对每个 $w\\in(0,1)$，定义分裂协方差交集滤波的融合协方差矩阵\n\n$$\n\\begin{aligned}\nP_1(w) &= w^{-1}A+B,\\\\\nP_2(w) &= (1-w)^{-1}C+D,\\\\\nP(w) &= \\bigl(P_1(w)^{-1}+P_2(w)^{-1}\\bigr)^{-1}.\n\\end{aligned}\n$$\n\n猜想断言，对每个整数 $k\\ge 1$ 和每个 $w\\in(0,1)$，下列两式均成立。\n\n$$\n\\frac{d^{2k}}{dw^{2k}}\\ln\\det P(w)\\ge 0,\\qquad\n\\frac{d^{2k}}{dw^{2k}}\\operatorname{tr} P(w)\\ge 0.\n$$",
+      "title": "李颢的分裂协方差交集滤波任意偶数阶凸性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-064806-1B6D-LiSplitCIFEvenOrderConvexity",
+  "review_scope": {
+    "boundary_cases": "Li assigns endpoint covariance values by limits. Derivative evaluation uses 0 < w < 1 and includes order two at k = 1. For the empty size, the determinant is 1 and the trace is 0, so both objectives have zero derivatives.",
+    "correspondence": {
+      "conclusion": "For every k ≥ 1 and 0 < w < 1, the derivatives of order 2k at w of the natural logarithm of the determinant and of the trace are both nonnegative.",
+      "correspondence": "The two conjuncts appear in source order. The positivity hypotheses make P and the scalar log determinant smooth around each tested weight, so iteratedDeriv encodes the ordinary derivative in the source.",
+      "definitions": "A, B, C and D correspond in order to P1d, P1i, P2d and P2i. The local P expands to the inverse of the sum of the two component inverses, using reciprocal scaling for scalar division.",
+      "hypotheses": "The four real square matrices have a common finite size and each satisfies Matrix.PosSemidef, which includes symmetry. Both A+B and C+D satisfy Matrix.PosDef.",
+      "reviewer": "site-review-6wuzD6jg5sS4of_xzTe-hCoZzSNYqQhgPZ0pdf8Duns",
+      "scope": "The proposition covers both objectives of the general split CIF conjecture in §2.2. Section 3.1 proves two special cases and §4 treats the general case as open in the cited version.",
+      "source_statement": "Hao Li poses one arbitrary even-order convexity conjecture in §2.2, PDF p. 3, equations (7a) and (7b). Section 2.1, PDF p. 2, supplies the matrix hypotheses and equation (1)."
+    },
+    "dependencies": "Target.lean imports Mathlib for real matrices, their order, inverse, determinant, trace, Real.log and iteratedDeriv. The later citation is in Solution.lean.",
+    "domains": "Matrices are real and indexed by Fin n for n : ℕ. The order parameter is a natural number at least one. The real evaluation point w belongs to Set.Ioo 0 1.",
+    "nonvacuity": "In dimension one, A = C = 1 and B = D = 0 satisfy all matrix conditions, and w = 1/2 and k = 1 satisfy both scalar conditions. The zero inputs illustrate the permitted singular components.",
+    "preparer": "site-publication-3c10504f3ddd9af256079162c38a048c79ce8f67",
+    "reviewer": "site-review-6wuzD6jg5sS4of_xzTe-hCoZzSNYqQhgPZ0pdf8Duns",
+    "source_sha256": "0dc88063b0651ac0ddd6076647e125974462c8875689534772e04a518d2d518b",
+    "target_digest": "769f890d60e7bbcbc00f802e9978d774be012429485263557bb42b1e23762dc1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hao Li"
+    ],
+    "locator": "arXiv:2606.27260v1, §2.2, PDF p. 3, equations (7a) and (7b). The matrix hypotheses and formula (1) appear in §2.1, PDF p. 2.",
+    "path": "README.md",
+    "prior_credit": "Hao Li proves the Kalman filter and ordinary covariance intersection special cases in §3.1. The TrureTuring theorem D5.S3.Estimation.SplitCovarianceIntersectionEvenConvexity.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 proves (7a) and (7b) in the full interior-weight scope.",
+    "revision": "3c10504f3ddd9af256079162c38a048c79ce8f67",
+    "sha256": "0dc88063b0651ac0ddd6076647e125974462c8875689534772e04a518d2d518b"
+  },
+  "source_digest": "0dc88063b0651ac0ddd6076647e125974462c8875689534772e04a518d2d518b",
+  "sources": {
+    "README.md": {
+      "sha256": "0dc88063b0651ac0ddd6076647e125974462c8875689534772e04a518d2d518b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (A B C D : Matrix (Fin n) (Fin n) ℝ),\n    A.PosSemidef → B.PosSemidef → C.PosSemidef → D.PosSemidef →\n    (A + B).PosDef → (C + D).PosDef →\n    ∀ k : ℕ, 1 ≤ k → ∀ w ∈ Set.Ioo (0 : ℝ) 1,\n      let P (t : ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n        ((t⁻¹ • A + B)⁻¹ + ((1 - t)⁻¹ • C + D)⁻¹)⁻¹\n      0 ≤ iteratedDeriv (2 * k) (fun t => Real.log (P t).det) w ∧\n      0 ≤ iteratedDeriv (2 * k) (fun t => (P t).trace) w\n",
+    "state": "preparing",
+    "target_digest": "769f890d60e7bbcbc00f802e9978d774be012429485263557bb42b1e23762dc1"
+  },
+  "target_id": "proposition"
+}

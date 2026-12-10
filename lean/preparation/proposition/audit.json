@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty size has determinant 1 and trace 0, so both objectives are constant there and every tested derivative is zero.",
+      "clause": "matrix-domain",
+      "conclusion": "These four matrices are the inputs to the same fused covariance used by the log determinant and trace.",
+      "definitions": "The source names P1d, P1i, P2d and P2i map to A, B, C and D. Matrix.PosSemidef includes symmetry over ℝ and a nonnegative quadratic form.",
+      "dependencies": "The matrix and order definitions are taken from Mathlib, the sole import of the frozen target.",
+      "hypotheses": "Each individual matrix is positive semidefinite and may be singular. Both positive definite pair sums are additional conditions.",
+      "nonvacuity": "In dimension one, A = C = 1 and B = D = 0 satisfy all four semidefinite conditions and both pair-sum conditions.",
+      "quantifiers": "For each finite size n, the statement quantifies over four real n-by-n matrices indexed by Fin n.",
+      "scope_and_credit": "Hao Li uses these matrix assumptions in §2.1 and specializes the same inputs in §3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero summands are permitted when their pair sums remain positive definite. The exact endpoint convention is stated separately in §2.1.",
+      "clause": "pair-sum-positivity",
+      "conclusion": "On the open unit interval the reciprocal scalars exceed one, so the scaled sums dominate the positive-definite pair sums.",
+      "definitions": "Matrix.PosDef over ℝ expresses strict positivity of the quadratic form on each nonzero vector, with symmetry.",
+      "dependencies": "The Mathlib positive definite predicate matches the matrix order inequalities in §2.1.",
+      "hypotheses": "The pairings A+B and C+D reproduce P1d+P1i and P2d+P2i in the same order and with positivity of both sums.",
+      "nonvacuity": "With n = 1, A = C = 1 and B = D = 0, both sums are the positive scalar 1.",
+      "quantifiers": "Both pair-sum obligations hold for each admissible input quadruple before quantifying over k and w.",
+      "scope_and_credit": "These are the source conditions from §2.1 for the same general conjecture stated in §2.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper supplies endpoint covariance values by limits. Each derivative in Lean is evaluated in a neighborhood contained in the open interval.",
+      "clause": "split-covariance",
+      "conclusion": "Their inverses and the inverse of their sum are positive definite, yielding the covariance P for both scalar objectives.",
+      "definitions": "Division by w and 1−w becomes reciprocal scaling. Lean adds the inverses of the scaled sums and then inverts that sum.",
+      "dependencies": "Mathlib supplies scalar reciprocals, matrix scaling, matrix addition and the ordinary inverse on invertible matrices.",
+      "hypotheses": "The four semidefinite inputs and two definite sums make P1 and P2 positive definite throughout the open interval.",
+      "nonvacuity": "For n = 1 and all four entries 1, the formula gives P(1/2) = 3/2 and P(1/4) = 35/22, so admissible data can vary with weight.",
+      "quantifiers": "The function P is parameterized by the four given matrices and a real argument t, with each derivative evaluated at an admissible w.",
+      "scope_and_credit": "The three parts of Li’s equation (1) are exactly the expansion of the local Lean definition, with P1 and P2 inlined.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least order is two. Endpoint values are assigned by limits in the source optimization problem and the derivative clauses use interior evaluation.",
+      "clause": "order-and-weight",
+      "conclusion": "The target differentiates to order 2 * k at w in both conjuncts, which covers exactly the source’s positive even orders.",
+      "definitions": "The natural-number constraint 1 ≤ k represents the positive integers. Set.Ioo (0 : ℝ) 1 expresses the two strict bounds.",
+      "dependencies": "Mathlib supplies the natural-order derivative operator and the real open interval predicate.",
+      "hypotheses": "Both scalar restrictions occur inside the quantified matrix statement after its six matrix assumptions.",
+      "nonvacuity": "Each admissible quadruple allows k = 1 and w = 1/2, and the same data are admissible for higher k.",
+      "quantifiers": "The order parameter runs through every positive integer and w through every interior real weight for each such order.",
+      "scope_and_credit": "Li lists k in {1, 2, 3, …} in §2.2. The archived reading fixes the interior derivative scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The logarithm and determinant give the ordinary smooth scalar function on an open neighborhood of each interior weight.",
+      "clause": "log-determinant",
+      "conclusion": "The derivative in the first conjunct has order 2 * k and satisfies 0 ≤ iteratedDeriv at w, matching the direction of (7a).",
+      "definitions": "Real.log (P t).det is the natural logarithm of the determinant of the fused covariance P(t).",
+      "dependencies": "Determinants are polynomial in the entries, matrix inversion is smooth on invertible matrices, and real log is smooth at positive arguments.",
+      "hypotheses": "The matrix hypotheses imply positive definiteness of P near each tested weight, so det P is strictly positive there.",
+      "nonvacuity": "For A = C = 1 and B = D = 0 in dimension one, P(t) = 1 and the logarithm is constant zero on the interval.",
+      "quantifiers": "The inequality is required for every admissible input, each k ≥ 1 and every real w with 0 < w < 1.",
+      "scope_and_credit": "Equation (7a) is Li’s log-determinant clause. Section 3.1 handles it for the two stated special cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace is a smooth real objective near each interior weight, so iteratedDeriv uses the ordinary interior derivatives of the source.",
+      "clause": "trace",
+      "conclusion": "The derivative in the second conjunct has order 2 * k and is nonnegative at w, matching the direction of (7b).",
+      "definitions": "Matrix.trace sums the diagonal entries of the real fused covariance P(t), corresponding to the scalar objective in (5).",
+      "dependencies": "Mathlib supplies Matrix.trace and iteratedDeriv. The trace is a linear function of the smooth covariance entries.",
+      "hypotheses": "The same six matrix hypotheses keep the component sums and the inverse of their inverse sum well defined near w.",
+      "nonvacuity": "For A = C = 1 and B = D = 0 in dimension one, the trace is constant 1 and its tested positive even derivatives are zero.",
+      "quantifiers": "The trace inequality uses the same universal matrix inputs, positive k and interior w as the log-determinant inequality.",
+      "scope_and_credit": "Li poses (7b) together with (7a). Appendix A expands derivatives of the same trace objective.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "169d56e2da3ddf2c916a698216c58db9a5179a8fd2190d20f2920908cca22616",
+  "repository": "lean4human/L4H-20261210-064806-1B6D-LiSplitCIFEvenOrderConvexity",
+  "reviewer_operation": "site-review-6wuzD6jg5sS4of_xzTe-hCoZzSNYqQhgPZ0pdf8Duns",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and Target account for the two inequalities in §2.2, equations (7a) and (7b), with every matrix hypothesis and equation (1) from §2.1. The order covers all positive even derivatives. The evaluations are interior, where the ordinary inverse formula applies, and §2.1 supplies endpoint covariance values by limits. The abstract, introduction and conclusion refer to the same conjecture. Section 3.1 proves two specializations, §3.2 discusses the general case, and Appendix A expands derivatives of its trace objective.",
+  "source_digest": "0dc88063b0651ac0ddd6076647e125974462c8875689534772e04a518d2d518b",
+  "target_id": "proposition"
+}
