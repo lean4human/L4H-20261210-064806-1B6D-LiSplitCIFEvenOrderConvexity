@@ -24,6 +24,30 @@
           "value": "猜想考察权重优化的两个标量目标函数在整个权重开区间上的共同符号性质，将 $k=1$ 对应的通常凸性推广到所有正偶数阶 $2k$。"
         }
       },
+      "review": {
+        "boundary_cases": "Li assigns endpoint covariance values by limits. Derivative evaluation uses 0 < w < 1 and includes order two at k = 1. For the empty size, the determinant is 1 and the trace is 0, so both objectives have zero derivatives.",
+        "correspondence": {
+          "conclusion": "For every k ≥ 1 and 0 < w < 1, the derivatives of order 2k at w of the natural logarithm of the determinant and of the trace are both nonnegative.",
+          "correspondence": "The two conjuncts appear in source order. The positivity hypotheses make P and the scalar log determinant smooth around each tested weight, so iteratedDeriv encodes the ordinary derivative in the source.",
+          "definitions": "A, B, C and D correspond in order to P1d, P1i, P2d and P2i. The local P expands to the inverse of the sum of the two component inverses, using reciprocal scaling for scalar division.",
+          "hypotheses": "The four real square matrices have a common finite size and each satisfies Matrix.PosSemidef, which includes symmetry. Both A+B and C+D satisfy Matrix.PosDef.",
+          "reviewer": "site-review-6wuzD6jg5sS4of_xzTe-hCoZzSNYqQhgPZ0pdf8Duns",
+          "scope": "The proposition covers both objectives of the general split CIF conjecture in §2.2. Section 3.1 proves two special cases and §4 treats the general case as open in the cited version.",
+          "source_statement": "Hao Li poses one arbitrary even-order convexity conjecture in §2.2, PDF p. 3, equations (7a) and (7b). Section 2.1, PDF p. 2, supplies the matrix hypotheses and equation (1)."
+        },
+        "dependencies": "Target.lean imports Mathlib for real matrices, their order, inverse, determinant, trace, Real.log and iteratedDeriv. The later citation is in Solution.lean.",
+        "domains": "Matrices are real and indexed by Fin n for n : ℕ. The order parameter is a natural number at least one. The real evaluation point w belongs to Set.Ioo 0 1.",
+        "evidence": {
+          "audit_sha256": "fc311eaa5b21829ca644f941f4ecf79a21573062e8cd6f780407bdac0c6ce71e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "169d56e2da3ddf2c916a698216c58db9a5179a8fd2190d20f2920908cca22616"
+        },
+        "nonvacuity": "In dimension one, A = C = 1 and B = D = 0 satisfy all matrix conditions, and w = 1/2 and k = 1 satisfy both scalar conditions. The zero inputs illustrate the permitted singular components.",
+        "preparer": "site-publication-3c10504f3ddd9af256079162c38a048c79ce8f67",
+        "reviewer": "site-review-6wuzD6jg5sS4of_xzTe-hCoZzSNYqQhgPZ0pdf8Duns",
+        "source_sha256": "0dc88063b0651ac0ddd6076647e125974462c8875689534772e04a518d2d518b",
+        "target_digest": "769f890d60e7bbcbc00f802e9978d774be012429485263557bb42b1e23762dc1"
+      },
       "source": {
         "authors": [
           "Hao Li"
@@ -34,7 +58,7 @@
         "revision": "3c10504f3ddd9af256079162c38a048c79ce8f67",
         "sha256": "0dc88063b0651ac0ddd6076647e125974462c8875689534772e04a518d2d518b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "769f890d60e7bbcbc00f802e9978d774be012429485263557bb42b1e23762dc1"
     }
   }
