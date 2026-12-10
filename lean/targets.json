@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-064806-1B6D-LiSplitCIFEvenOrderConvexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite dimension $n$, let $A,B,C,D\\in\\mathbb R^{n\\times n}$ be symmetric positive semidefinite matrices such that $A+B$ and $C+D$ are positive definite. For each $w\\in(0,1)$, define the fused covariance by\n\n$$\n\\begin{aligned}\nP_1(w) &= w^{-1}A+B,\\\\\nP_2(w) &= (1-w)^{-1}C+D,\\\\\nP(w) &= \\bigl(P_1(w)^{-1}+P_2(w)^{-1}\\bigr)^{-1}.\n\\end{aligned}\n$$\n\nThe conjecture asserts that for every integer $k\\ge 1$ and every $w\\in(0,1)$,\n\n$$\n\\frac{d^{2k}}{dw^{2k}}\\ln\\det P(w)\\ge 0,\\qquad\n\\frac{d^{2k}}{dw^{2k}}\\operatorname{tr} P(w)\\ge 0.\n$$",
+          "title": "Li’s arbitrary even-order convexity conjecture for the split covariance intersection filter",
+          "value": "The conjecture asks for a common sign property of both scalar objectives of the weight optimization throughout the interior weight interval and at every positive even order. It extends ordinary convexity, the case $k=1$, to all orders $2k$."
+        },
+        "zh": {
+          "statement": "任取有限维数 $n$，设 $A,B,C,D\\in\\mathbb R^{n\\times n}$ 均为对称半正定矩阵，且 $A+B$ 和 $C+D$ 正定。对每个 $w\\in(0,1)$，定义分裂协方差交集滤波的融合协方差矩阵\n\n$$\n\\begin{aligned}\nP_1(w) &= w^{-1}A+B,\\\\\nP_2(w) &= (1-w)^{-1}C+D,\\\\\nP(w) &= \\bigl(P_1(w)^{-1}+P_2(w)^{-1}\\bigr)^{-1}.\n\\end{aligned}\n$$\n\n猜想断言，对每个整数 $k\\ge 1$ 和每个 $w\\in(0,1)$，下列两式均成立。\n\n$$\n\\frac{d^{2k}}{dw^{2k}}\\ln\\det P(w)\\ge 0,\\qquad\n\\frac{d^{2k}}{dw^{2k}}\\operatorname{tr} P(w)\\ge 0.\n$$",
+          "title": "李颢的分裂协方差交集滤波任意偶数阶凸性猜想",
+          "value": "猜想考察权重优化的两个标量目标函数在整个权重开区间上的共同符号性质，将 $k=1$ 对应的通常凸性推广到所有正偶数阶 $2k$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hao Li"
+        ],
+        "locator": "arXiv:2606.27260v1, §2.2, PDF p. 3, equations (7a) and (7b). The matrix hypotheses and formula (1) appear in §2.1, PDF p. 2.",
+        "path": "README.md",
+        "prior_credit": "Hao Li proves the Kalman filter and ordinary covariance intersection special cases in §3.1. The TrureTuring theorem D5.S3.Estimation.SplitCovarianceIntersectionEvenConvexity.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 proves (7a) and (7b) in the full interior-weight scope.",
+        "revision": "3c10504f3ddd9af256079162c38a048c79ce8f67",
+        "sha256": "0dc88063b0651ac0ddd6076647e125974462c8875689534772e04a518d2d518b"
+      },
+      "state": "preparing",
+      "target_digest": "769f890d60e7bbcbc00f802e9978d774be012429485263557bb42b1e23762dc1"
+    }
+  }
 }
